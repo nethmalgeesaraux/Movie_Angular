@@ -1,1 +1,138 @@
-<p>home works!</p>
+
+
+<!-- Loading State -->
+<div *ngIf="isLoading" class="loading-container">
+  <div class="spinner"></div>
+  <p>Loading movies...</p>
+</div>
+
+<!-- Results Section -->
+<section class="panel" aria-live="polite">
+  <div class="panel-header row">
+    <h2 id="results-heading">Results</h2>
+    <div id="result-count" class="muted">{{ totalResults }} result(s)</div>
+  </div>
+  
+  <div *ngIf="errorMessage" class="error-message">
+    <strong>Oops!</strong> {{ errorMessage }}
+  </div>
+  
+  <div class="grid">
+    <div *ngFor="let movie of movies" class="card">
+      <div class="poster-wrap">
+        <img 
+          class="poster" 
+          [src]="movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/400x600?text=No+Poster'" 
+          [alt]="movie.Title + ' poster'"
+          loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3 class="title">{{ movie.Title || 'Untitled' }}</h3>
+        <p class="meta">{{ (movie.Type || 'MOVIE') | uppercase }} • {{ movie.Year || '—' }}</p>
+        <button class="btn small" (click)="showDetails(movie.imdbID)">More details</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div *ngIf="totalPages > 1" class="pagination">
+    <button 
+      *ngIf="currentPage > 1"
+      class="btn page-btn" 
+      (click)="changePage(1)">« First</button>
+    <button 
+      *ngIf="currentPage > 1"
+      class="btn page-btn" 
+      (click)="changePage(currentPage - 1)">‹ Prev</button>
+    
+    <button 
+      *ngFor="let page of paginationPages"
+      class="btn page-btn" 
+      [class.primary]="page === currentPage"
+      (click)="changePage(page)">{{ page }}</button>
+    
+    <button 
+      *ngIf="currentPage < totalPages"
+      class="btn page-btn" 
+      (click)="changePage(currentPage + 1)">Next ›</button>
+    <button 
+      *ngIf="currentPage < totalPages"
+      class="btn page-btn" 
+      (click)="changePage(totalPages)">Last »</button>
+  </div>
+</section>
+
+<!-- Movie Details Section -->
+<section *ngIf="selectedMovie" id="details-panel" class="panel">
+  <div class="panel-header">
+    <h2 id="details-heading">Movie Details</h2>
+  </div>
+  <div class="details">
+    <div class="poster-wrap">
+      <img 
+        class="poster" 
+        [src]="selectedMovie.Poster !== 'N/A' ? selectedMovie.Poster : 'https://via.placeholder.com/400x600?text=No+Poster'" 
+        [alt]="selectedMovie.Title + ' poster'" />
+    </div>
+    <div class="detail-list">
+      <div class="detail-row">
+        <div class="detail-key">Title</div>
+        <div class="detail-val">{{ selectedMovie.Title }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Year</div>
+        <div class="detail-val">{{ selectedMovie.Year }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Genre</div>
+        <div class="detail-val">{{ selectedMovie.Genre || '—' }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Director</div>
+        <div class="detail-val">{{ selectedMovie.Director || '—' }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Actors</div>
+        <div class="detail-val">{{ selectedMovie.Actors || '—' }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Plot</div>
+        <div class="detail-val">{{ selectedMovie.Plot || '—' }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">IMDb Rating</div>
+        <div class="detail-val">{{ selectedMovie.imdbRating || '—' }}</div>
+      </div>
+      <div class="detail-row">
+        <div class="detail-key">Runtime</div>
+        <div class="detail-val">{{ selectedMovie.Runtime || '—' }}</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Top Rated Section -->
+<section id="popular-panel" class="panel">
+  <div class="panel-header">
+    <h2>Top Rated Picks</h2>
+  </div>
+  <div *ngIf="topRatedLoading" class="loading-container">
+    <div class="spinner"></div>
+  </div>
+  <div class="grid">
+    <div *ngFor="let movie of topRatedMovies" class="card">
+      <div class="poster-wrap">
+        <img 
+          class="poster" 
+          [src]="movie.Poster !== 'N/A' ? movie.Poster : 'https://via.placeholder.com/400x600?text=No+Poster'" 
+          [alt]="movie.Title + ' poster'"
+          loading="lazy" />
+      </div>
+      <div class="card-body">
+        <h3 class="title">{{ movie.Title }}</h3>
+        <p class="meta">{{ movie.Year }}</p>
+        <button class="btn small" (click)="showDetails(movie.imdbID)">More details</button>
+      </div>
+    </div>
+  </div>
+</section>

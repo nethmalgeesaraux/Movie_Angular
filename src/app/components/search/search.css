@@ -1,0 +1,26 @@
+.search-container {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.search-input {
+  padding: 8px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  flex: 1;
+}
+
+.search-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 20px;
+  background-color: #1d4ed8;
+  color: white;
+  cursor: pointer;
+}
+
+.results li {
+  border-bottom: 1px solid #eee;
+  padding-bottom: 6px;
+}

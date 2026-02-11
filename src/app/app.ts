@@ -1,20 +1,14 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { Search } from './components/search/search';
 import { Header } from './components/header/header';
-
 
 
 @Component({
   selector: 'app-root',
-  standalone: true,
-  imports: [RouterOutlet,Header],
+  standalone: true,              
+  imports: [Header,Search, RouterModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
-
-export class App {
-  protected readonly title = signal('movie-hub');
-}
-
-
-
+export class AppComponent {}

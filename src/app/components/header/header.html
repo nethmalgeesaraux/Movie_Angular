@@ -1,40 +1,107 @@
 <nav class="nav">
   <h1>
-    <img src="https://img.icons8.com/?size=100&id=hZwqwm08C6fn&format=png&color=000000" class="logo" alt="Movie Logo" />
+    <img
+      src="https://img.icons8.com/?size=100&id=hZwqwm08C6fn&format=png&color=000000"
+      class="logo"
+      alt="Movie Logo"
+    />
   </h1>
 
+  <!-- Search inside Header -->
   <div class="nav-search">
-    <input type="text" placeholder="Search Products" />
-    <button>Search</button>
+    <div class="search-wrapper">
+      <input
+        type="text"
+        class="search-input"
+        placeholder="e.g., Inception, batman, love"
+        [(ngModel)]="searchText"
+        (keyup.enter)="onSearch()"
+      />
+      <button class="actions" (click)="onSearch()" [disabled]="!searchText.trim()">
+        Search
+      </button>
+    </div>
+    
+    <!-- <div class="actions">
+      <button 
+        class="clear-btn" 
+        type="button" 
+        (click)="clearSearch()"
+        [disabled]="!searchText">
+        Clear
+      </button>
+    </div> -->
   </div>
+
   <!-- Icon Nav Bar -->
   <div class="icon-nav">
     <ul>
       <li>
-        <a routerLink="#" title="Movies">
-          <img
-            src="https://img.icons8.com/?size=100&id=rinu98ryc5nG&format=png&color=000000"
-            alt="Movies"
-          />
-          <span>Movies</span>
+        <a routerLink="/" title="Home">
+          <img src="https://img.icons8.com/?size=100&id=2797&format=png&color=000000" />
+          <span>Home</span>
         </a>
       </li>
 
       <li>
-        <a routerLink="#" title="Home">
-          <img src="https://img.icons8.com/?size=100&id=2797&format=png&color=000000" alt="Home" />
-          <span>Home</span>
+        <a routerLink="/movies" title="Movies">
+          <img src="https://img.icons8.com/?size=100&id=rinu98ryc5nG&format=png&color=000000" />
+          <span>Movies</span>
         </a>
       </li>
+
+      <!-- IMDb Search Icon -->
       <li>
-        <a href="#" title="About">
-          <img
-            src="https://img.icons8.com/?size=100&id=7694&format=png&color=000000"
-            alt="About"
-          />
+        <a href="#" title="IMDb Search" (click)="openImdbSearch($event)">
+          <img src="https://img.icons8.com/?size=100&id=25627&format=png&color=000000" />
+          <span>IMDb</span>
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/about" title="About">
+          <img src="https://img.icons8.com/?size=100&id=7694&format=png&color=000000" />
           <span>About</span>
         </a>
       </li>
     </ul>
   </div>
 </nav>
+
+<!-- IMDb Search Panel -->
+<div class="imdb-search-panel" *ngIf="showImdbSearch">
+  <div class="imdb-search-container">
+    <div class="imdb-search-header">
+      <h3>
+        <img src="https://img.icons8.com/?size=100&id=25627&format=png&color=000000" width="24" />
+        Search by IMDb ID
+      </h3>
+      <button class="close-btn" (click)="closeImdbSearch()">✕</button>
+    </div>
+    
+    <div class="imdb-search-body">
+      <div class="imdb-input-group">
+        <input
+          #imdbInput
+          type="text"
+          class="imdb-input"
+          placeholder="Enter IMDb ID (e.g., tt1375666)"
+          [(ngModel)]="imdbId"
+          (keyup.enter)="fetchByImdbId()"
+        />
+        <button 
+          class="imdb-search-btn" 
+          (click)="fetchByImdbId()"
+          [disabled]="!imdbId || isSearching">
+          <span *ngIf="!isSearching">Get Movie</span>
+          <span *ngIf="isSearching">Searching...</span>
+        </button>
+      </div>
+      
+      <p class="imdb-hint">
+        <strong>Tips:</strong> 
+        tt0111161 (Shawshank), tt1375666 (Inception), tt0468569 (Dark Knight)
+      </p>
+    </div>
+  </div>
+</div>
